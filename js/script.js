@@ -40,7 +40,7 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
     secretMessage: [
       'Terimakasihhhh Banyakk Bnayakk Banyak sekaliiiiii Sudah Bertahannnn Sejauhh iniiii.',
       'Mau nanggissss Prankkk. Jangan Langsung berubah mood nya setelah baca PRANKK WKWKKW, KAMU TAU',
-      'Dimanaaa tahunnn ini Paling Sangat VEryy Muchhh Berkesannnn Di akuuuu Karnaaa Aku Bisaaa Menjalanii Hidupp Bersama Nuyyaaaa.',
+      'Dimanaaa tahunnn 2026 Paling Sangat VEryy So So Muchhh Berkesannnn Di akuuuu Karnaaa Aku Bisaaa Menjalanii Hidupp Bersama Nuyyaaaa.',
       'Akuu BerHope Kamuuu Kedepannn nyaaa Masalah Yangg kamuu tidak bisa kontrolll Perlahannn Mulaiii Membaikk Yaa karnaa Itu semuaa Diluar kontroll muu Dannn INGETT AJAAA AKUUU ALWAYSS IN YOUR SIDE',
       'Aku agak kecewa sih pas kamu memendam cerita yang menurut mu itu itu ajaa, Terutama Untukk Penyakit muu.',
       'Eh Kamu Kiraaa Itu Hal Yang lumrahh untuk di Normalisaikan????',
