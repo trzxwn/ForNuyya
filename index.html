@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>One Little Light · New Year 2027</title>
+  <meta name="claude:search" content="An interactive New Year 2027 story told in eight full-screen scenes: a breathing light, a door, a memory garden, a time portal, a burst of green fireworks, a letter and a wish. Soft mint and forest green.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06170e">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..500,100&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (CDN). Konfigurasinya ada di bagian atas js/script.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <noscript><p class="noscript">Turn on JavaScript to get the full experience.</p></noscript>
+
+  <main id="stage" class="stage">
+
+    <!-- 01 · The silent arrival -->
+    <section class="scene s-arrival" data-scene="arrival" aria-label="The silent arrival">
+      <div class="scene-inner flex flex-col items-center justify-center text-center px-6">
+        <div class="seed" aria-hidden="true">
+          <video class="alien-source" src="assets/videos/alien.mp4" muted loop playsinline preload="auto"></video>
+          <canvas class="alien-render" width="256" height="256"></canvas>
+        </div>
+        <div class="swap mt-12 sm:mt-16">
+          <div class="swap-item is-on flex flex-col items-center gap-6" data-ref="intro">
+            <p class="whisper">Something beautiful's about to begin.</p>
+            <div class="thread" role="progressbar" aria-label="Preparing"><span></span></div>
+          </div>
+          <div class="swap-item flex flex-col items-center" data-ref="ask">
+            <h1 class="display md max-w-[18ch]">R u ready to leave this year behind?</h1>
+            <div class="mt-9 flex flex-wrap justify-center gap-3">
+              <button type="button" class="btn btn-ghost" data-action="not-yet">Not yet.</button>
+              <button type="button" class="btn btn-solid" data-action="begin">Let's go.</button>
+            </div>
+            <p class="reply mt-6" data-ref="reply" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · The unexpected door -->
+    <section class="scene s-door" data-scene="door" aria-label="The unexpected door">
+      <div class="blob blob-a" aria-hidden="true"></div>
+      <div class="blob blob-b" aria-hidden="true"></div>
+      <div class="dimmer" aria-hidden="true"></div>
+      <div class="scene-inner flex flex-col items-center justify-center text-center px-6 gap-8 sm:gap-10">
+        <h2 class="display md max-w-[20ch]" data-ref="doorText">One last thing before the year's over...</h2>
+        <div class="doorway-wrap" data-ref="camera">
+          <button type="button" class="doorway" data-action="open-door" aria-label="Open the door">
+            <span class="door-light" aria-hidden="true"></span>
+            <span class="door-leaf" aria-hidden="true">
+              <span class="door-panel top"></span>
+              <span class="door-panel bottom"></span>
+              <span class="door-knob"></span>
+            </span>
+          </button>
+          <span class="floor-light" aria-hidden="true"></span>
+        </div>
+        <p class="hint" data-ref="doorHint">Tap the door</p>
+      </div>
+    </section>
+
+    <!-- 03 · The memory garden -->
+    <section class="scene s-garden" data-scene="garden" aria-label="The memory garden">
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="night" aria-hidden="true"></div>
+      <div class="hill hill-back" aria-hidden="true"></div>
+      <div class="hill hill-front" aria-hidden="true"></div>
+      <div class="scene-inner garden-layout">
+        <header class="text-center px-6">
+          <div class="swap">
+            <div class="swap-item is-on" data-ref="g1"><h2 class="display md">Before we celebrate what's next...</h2></div>
+            <div class="swap-item" data-ref="g2"><h2 class="display md">Let's give some love to what got us here.</h2></div>
+            <div class="swap-item" data-ref="g3"><h2 class="display md">Let's let the evening roll in.</h2></div>
+          </div>
+        </header>
+        <div class="bubbles" data-ref="bubbles"></div>
+        <footer class="garden-foot">
+          <p class="hint" data-ref="count" aria-live="polite">Tap a bubble</p>
+          <button type="button" class="btn btn-ghost is-hidden" data-action="nightfall" data-ref="nightBtn">Let's call it a night</button>
+        </footer>
+      </div>
+      <div class="memory" data-ref="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" hidden>
+        <div class="memory-orb">
+          <h3 id="memory-title" class="display sm" data-ref="memoryTitle"></h3>
+          <p data-ref="memoryText"></p>
+          <button type="button" class="btn btn-solid" data-action="close-memory">Got it</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · The fake ending -->
+    <section class="scene s-fake" data-scene="fake" aria-label="The ending">
+      <div class="scene-inner flex flex-col items-center justify-center text-center px-6 gap-8">
+        <h2 class="display lg glitch" data-ref="fakeText" data-text="That's it." aria-live="polite">That's it.</h2>
+        <button type="button" class="btn btn-plain" data-action="go-back" data-ref="backBtn">Wait, go back.</button>
+      </div>
+    </section>
+
+    <!-- 05 · The time portal -->
+    <section class="scene s-portal" data-scene="portal" aria-label="The time portal">
+      <div class="scene-inner portal-layout px-6">
+        <div class="swap text-center">
+          <div class="swap-item is-on" data-ref="p1"><h2 class="display md">Every year changes something.</h2></div>
+          <div class="swap-item" data-ref="p2"><h2 class="display md">But the best part is what's next.</h2></div>
+        </div>
+        <div class="portal" data-ref="portal">
+          <span class="ring r1" aria-hidden="true"></span>
+          <span class="ring r2" aria-hidden="true"></span>
+          <span class="ring r3" aria-hidden="true"></span>
+          <span class="portal-core" data-ref="core" aria-hidden="true"></span>
+          <div class="years" data-ref="years" aria-live="polite"></div>
+        </div>
+        <span aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 06 · The green explosion -->
+    <section class="scene s-burst" data-scene="burst" aria-label="Happy New Year">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="scene-inner flex flex-col items-center justify-center text-center px-4">
+        <h2 class="hny" data-ref="hny" aria-label="Happy New Year"></h2>
+        <p class="bigyear" data-ref="bigyear"></p>
+        <p class="subtitle" data-ref="subtitle"></p>
+        <button type="button" class="btn btn-ghost is-hidden mt-8" data-action="to-letter" data-ref="moreBtn">Wait, there's more</button>
+      </div>
+    </section>
+
+    <!-- 07 · The secret message -->
+    <section class="scene s-letter" data-scene="letter" aria-label="A secret message">
+      <div class="mintwash" aria-hidden="true"></div>
+      <div class="scene-inner">
+        <div class="envelope-view" data-ref="envView">
+          <h2 class="display md text-center px-6 max-w-[20ch]">There's something I haven't told u yet.</h2>
+          <button type="button" class="envelope" data-action="open-envelope" data-ref="envelope" aria-label="Open the envelope">
+            <span class="env-back"></span>
+            <span class="env-sheet"></span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="env-seal"></span>
+          </button>
+          <p class="hint">Tap the envelope</p>
+        </div>
+        <div class="letter-view" data-ref="letterView" hidden>
+          <article class="paper" data-ref="paper" data-action="skip-typing" tabindex="0" aria-label="Letter">
+            <div class="paper-body" data-ref="letterBody"></div>
+          </article>
+          <div class="letter-actions">
+            <button type="button" class="btn btn-ghost is-hidden" data-action="read-again" data-ref="againBtn">Read it again</button>
+            <button type="button" class="btn btn-solid is-hidden" data-action="to-wish" data-ref="nextBtn">Keep going</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · The final unexpected ending -->
+    <section class="scene s-wish" data-scene="wish" aria-label="Make a wish">
+      <div class="nightfall" data-ref="dark" aria-hidden="true"></div>
+      <div class="scene-inner">
+        <div class="wish-step is-on" data-ref="w1">
+          <h2 class="display lg">One last surprise.</h2>
+          <button type="button" class="btn btn-solid mt-9" data-action="make-wish">Make a wish.</button>
+        </div>
+        <div class="wish-step wish-form-step" data-ref="w2">
+          <h2 class="display md">Make it count.</h2>
+          <p class="hint mt-3">Ur star's got ur back. Your wish stays right here.</p>
+          <form class="wish-form" data-ref="form" autocomplete="off" novalidate>
+            <label class="sr-only" for="wish">Your wish</label>
+            <input id="wish" data-ref="input" type="text" maxlength="60" placeholder="I wish..." enterkeyhint="send">
+            <button type="submit" class="btn btn-solid">Send it</button>
+          </form>
+          <p class="reply mt-3" data-ref="wishNote" aria-live="polite"></p>
+        </div>
+        <div class="wish-step" data-ref="w3">
+          <h2 class="display lg" data-ref="yours">Ur wish is all yours now.</h2>
+          <p class="display sm mt-6 fade-line" data-ref="seeyou">See u in a brighter year.</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-3 is-hidden" data-ref="endActions">
+            <button type="button" class="btn btn-ghost" data-action="replay">Run it back</button>
+            <button type="button" class="btn btn-solid" data-action="keep">Save this moment</button>
+          </div>
+        </div>
+        <div class="wish-step keepsake" data-ref="w4">
+          <div class="keep-moon" aria-hidden="true"></div>
+          <h2 class="hny small" data-ref="keepTitle">Happy New Year</h2>
+          <p class="bigyear small" data-ref="keepYear"></p>
+          <button type="button" class="btn btn-plain mt-12" data-action="replay">Run it back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="sound" data-ref="sound">
+    <button type="button" class="sound-btn" data-action="toggle-audio" aria-pressed="false" aria-label="Turn sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H2v6h4l5 4z"/>
+        <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+        <path class="cross" d="m22 9-6 6m0-6 6 6"/>
+      </svg>
+      <span class="sound-label">Audio off</span>
+    </button>
+    <label class="sr-only" for="volume">Volume</label>
+    <input id="volume" type="range" min="0" max="100" value="60">
+  </div>
+</body>
+</html>
