@@ -44,7 +44,7 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
       'Akuu BerHope Kamuuu Kedepannn nyaaa Masalah Yangg kamuu tidak bisa kontrolll Perlahannn Mulaiii Membaikk Yaa karnaa Itu semuaa Diluar kontroll muu Dannn INGETT AJAAA AKUUU ALWAYSS IN YOUR SIDE',
       'Aku agak kecewa sih pas kamu memendam cerita yang menurut mu itu itu ajaa, Terutama Untukk Penyakit muu, Aku takut kamu Minder lagi kalo aku nanya/khawatir dan ya kamu tidak jdi bercerita deh Makanyaa Aku cuman Menemani Dan Mendengarkan.',
       'Eh Kamu Kiraaa Itu Hal Yang lumrahh untuk di Normalisaikan????',
-      'But sorry kemarin pas kamu cerita begitu aku malah "jawab Coba Kita serumahh" Seakan akannn.... Ortu mu ga ngejaga dgn baik, tapi kalo Beneran bisa yaa GAssss dah asoy, ga berani aku speak up lebih. Truss AKU GA TAU AKHIR AKHIR INI GAA MAKE SANSEEE kayak ga ngertiin kamu dikit dikit udahh Khawatir Ga Dengerin kamu Ga notice kamuuu Likee ahghgggggg :(',
+      'But sorry kemarin pas kamu cerita begitu aku malah "jawab Coba Kita serumahh" Seakan akannn.... Ortu mu ga ngejaga dgn baik, tapi kalo Beneran bisa yaa GAssss dah asoy, ga berani aku speak up lebih. Truss Aku minta Maafff GA TAU AKHIR AKHIR INI kayak ga ngertiin kamu dikit dikit udahh Khawatir Ga Dengerin kamu Ga notice Ga Ngehargain Perasaan mu kamuuu Likee ahghgggggg :(',
       'Kalooo kamuu juga butuh pelukannn akuu bisaaa dateng kecualiii di luar pulau untuk saat ini.',
       'MISALKAN KALAU DITANYAA Perasaan Ku Saat Di Hug Sampe ga bisa nafas aku kaget nyaa kamu tauuuuuu!!!',
       'Dan Jugaaa ImpiannnMuuu Semogaaa Berhasilll. IK ga bakalann semudah Mengetikkk Itu punnn pastii bakalannn capeee bangetttt KAN????',
