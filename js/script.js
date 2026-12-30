@@ -42,7 +42,7 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
       'Mau nanggissss Prankkk. Jangan Langsung berubah mood nya setelah baca PRANKK WKWKKW, KAMU TAU',
       'Dimanaaa tahunnn 2026 Paling Sangat VEryy So So Muchhh Berkesannnn Di akuuuu Karnaaa Aku Bisaaa Menjalanii Hidupp Bersama Nuyyaaaa.',
       'Akuu BerHope Kamuuu Kedepannn nyaaa Masalah Yangg kamuu tidak bisa kontrolll Perlahannn Mulaiii Membaikk Yaa karnaa Itu semuaa Diluar kontroll muu Dannn INGETT AJAAA AKUUU ALWAYSS IN YOUR SIDE',
-      'Aku agak sedikit kecewa sih pas kamu memendam cerita yang menurut mu itu itu ajaa, Terutama Untukk Penyakit muu, Aku takut kamu Minder lagi kalo aku nanya/khawatir dan ya kamu tidak jdi bercerita deh Makanyaa Aku cuman Menemani Dan Mendengarkan.',
+      'Aku agak sedikit kecewa sih pas kamu memendam cerita yang menurut mu itu itu ajaa, Kayak Untukk Penyakit muu Rasa Irii Mu Dll , Aku takut kamu Minder lagi kalo aku nanya/khawatir dan ya kamu tidak jdi bercerita deh Makanyaa Aku cuman Menemani Dan Mendengarkan.',
       'Eh Kamu Kiraaa Itu Hal Yang lumrahh untuk di Normalisaikan????',
       'But sorry kemarin pas kamu cerita begitu aku malah "jawab Coba Kita serumahh" , tapi kalo Beneran bisa yaa GAssss dah asoy, ga berani aku speak up lebih. Truss Aku minta Maafff  AKHIR AKHIR INI kayak ga ngertiin kamu dikit dikit udahh Khawatir Ga Dengerin kamu Ga notice Ga Ngehargain Perasaan mu kamuuu Likee ahghgggggg :) jangan gara gara ini kamu merasa bersalah trus jadi ga enakan',
       'Kalooo kamuu juga butuh pelukannn akuu bisaaa dateng kecualiii di luar pulau untuk saat ini.',
