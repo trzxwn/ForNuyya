@@ -39,7 +39,7 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
     /* SURAT RAHASIA: satu string = satu paragraf. Pakai \n untuk baris baru. */
     secretMessage: [
       'Terimakasihhhh Banyakk Bnayakk Banyak sekaliiiiii Sudah Bertahannnn Sejauhh iniiii.',
-      'Mau nanggissss Prankkk. Jangan Langsung berubah mood nya setelah baca PRANKK WKWKKW, KAMU TAU',
+      'Mau nanggissss........................ Prankkk. Jangan Langsung berubah mood nya setelah baca PRANKK WKWKKW *tapi benerann Akhhhakkk aku sama naylaaa >///<, KAMU TAU',
       'Dimanaaa tahunnn 2026 Paling Sangat VEryy So So Muchhh Berkesannnn Di akuuuu Karnaaa Aku Bisaaa Menjalanii Hidupp Bersama Nuyyaaaa.',
       'Akuu BerHope Kamuuu Kedepannn nyaaa Masalah Yangg kamuu tidak bisa kontrolll Perlahannn Mulaiii Membaikk Yaa karnaa Itu semuaa Diluar kontroll muu Dannn INGETT AJAAA AKUUU ALWAYSS IN YOUR SIDE',
       'Aku agak sedikit kecewa sih pas kamu memendam cerita yang menurut mu itu itu ajaa, Kayak Untukk Penyakit muu Rasa Irii Mu Dll , Aku takut kamu Minder lagi kalo aku nanya/khawatir dan ya kamu tidak jdi bercerita deh Makanyaa Aku cuman Menemani Dan Mendengarkan.',
@@ -60,6 +60,11 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
       /* Kosongkan = musik sintetis bawaan.
          Untuk memakai lagu sendiri: 'assets/audio/ambient.mp3' */
       ambientFile: 'assets/audio/Kita usahakan rumah itu.mp3',
+      effects: {
+        door: 'assets/audio/door.mp3',
+        bubble: 'assets/audio/bubble.mp3',
+        letter: 'assets/audio/surat.mp3'
+      },
       volume: 0.6
     }
   };
@@ -298,6 +303,7 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
   const audio = (() => {
     const AC = window.AudioContext || window.webkitAudioContext;
     let ac, master, music, sfxBus, echo, track, on = false, hushed = false, volume = CONFIG.audio.volume, nextNote = 0, step = 0;
+    const effects = {};
     const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99];
     const CHORDS = [[130.81, 196, 329.63], [110, 164.81, 261.63], [87.31, 174.61, 220], [98, 146.83, 246.94]];
 
@@ -310,6 +316,10 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
       echo = ac.createDelay(1); echo.delayTime.value = 0.42;
       const fb = ac.createGain(); fb.gain.value = 0.34;
       echo.connect(fb); fb.connect(echo); echo.connect(master);
+      Object.keys(CONFIG.audio.effects).forEach(name => {
+        effects[name] = new Audio(CONFIG.audio.effects[name]);
+        effects[name].preload = 'auto';
+      });
       if (CONFIG.audio.ambientFile) {
         track = new Audio(CONFIG.audio.ambientFile);
         track.loop = true;
@@ -327,6 +337,26 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
       g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
       o.connect(g); g.connect(bus); if (wet) g.connect(echo);
       o.start(when); o.stop(when + dur + 0.05);
+    }
+
+    function stopEffects() {
+      Object.keys(effects).forEach(name => {
+        effects[name].pause();
+        effects[name].currentTime = 0;
+      });
+    }
+
+    function playEffect(name, startAt = 0) {
+      const effect = effects[name];
+      if (!on || hushed || document.hidden || !effect) return;
+      effect.pause();
+      effect.currentTime = startAt;
+      effect.volume = volume;
+      effect.play().catch(error => console.error(`Could not play the ${name} audio effect.`, error));
+    }
+
+    function stopEffect(name) {
+      if (effects[name]) effects[name].pause();
     }
 
     /* Piano lembut + pad, dijadwalkan sedikit di depan dari loop utama */
@@ -380,22 +410,28 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
     }
 
     return {
-      tick, sfx,
+      tick, sfx, playEffect, stopEffect,
       toggleAudio() {
         build();
         if (!ac) return false;
         on = !on;
         if (on) { ac.resume(); nextNote = 0; }
+        else stopEffects();
         applyGain(); syncTrack();
         return on;
       },
-      setVolume(v) { volume = v; applyGain(); },
+      setVolume(v) {
+        volume = v; applyGain();
+        Object.keys(effects).forEach(name => { effects[name].volume = volume; });
+      },
       hush(v) {
         hushed = v; syncTrack();
+        if (v) stopEffects();
         if (ac) music.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, v ? 0.05 : 0.6);
       },
       pause(v) {
         if (!ac) return;
+        if (v) stopEffects();
         if (v) ac.suspend(); else if (on) ac.resume();
         syncTrack();
       }
@@ -542,11 +578,11 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
         opened = true;
         door.classList.remove('is-peek');
         el.classList.add('is-opening');
-        audio.sfx('magic');
+        audio.playEffect('door');
         const r = door.getBoundingClientRect();
         const cx = r.left + r.width / 2, cy = r.top + r.height * 0.6;
         s.later(700, () => fx.sparkle(cx, cy, 50));
-        s.later(1500, () => { ref.camera.classList.add('is-entering'); audio.sfx('whoosh'); });
+        s.later(1500, () => ref.camera.classList.add('is-entering'));
         s.later(2700, () => goToScene('garden', 'flash'));
       }
     };
@@ -608,7 +644,7 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
         const m = CONFIG.memories[btn.dataset.index];
         const r = btn.getBoundingClientRect();
         fx.sparkle(r.left + r.width / 2, r.top + r.height / 2, 26);
-        audio.sfx('chime');
+        audio.playEffect('bubble');
         opener = btn;
         seen.add(m.word); btn.classList.add('is-seen');
         ref.memoryTitle.textContent = m.word;
@@ -801,8 +837,12 @@ if (window.tailwind) window.tailwind.config = { corePlugins: { preflight: false 
       'open-envelope': () => {
         if (opened) return;
         opened = true;
+        const sheet = $('.env-sheet', envelope);
+        s.on(sheet, 'transitionend', event => {
+          if (event.propertyName === 'transform') audio.stopEffect('letter');
+        }, { once: true });
         envelope.classList.add('is-open');
-        audio.sfx('chime');
+        audio.playEffect('letter', 4);
         s.later(1900, () => { envView.classList.add('is-gone'); el.classList.add('is-open'); });
         s.later(2600, () => {
           envView.hidden = true; letterView.hidden = false;
